@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NHL Fan Vote 2025</title>
+    <style>
+        /* التنسيقات العامة - تصميم داكن رياضي */
+        :root {
+            --primary: #000000;
+            --accent: #e90000; /* أحمر حماسي */
+            --secondary: #003e7e; /* أزرق رياضي */
+            --text: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--primary);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1580748141549-71748dbe0bdc?q=80&w=1000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 90%;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .header img {
+            max-width: 150px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #fff;
+            text-shadow: 0 0 10px var(--secondary);
+        }
+
+        .sub-text {
+            color: #cccccc;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .highlight {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        /* تنسيق قسم المقارنة */
+        .matchup {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            margin-bottom: 20px;
+        }
+
+        .team {
+            width: 45%;
+        }
+
+        .team img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 10px;
+            background: #fff; /* خلفية بيضاء للشعارات الشفافة */
+            border-radius: 50%;
+            padding: 5px;
+        }
+
+        .vs {
+            font-size: 24px;
+            font-weight: 900;
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        /* الأزرار */
+        .vote-btn {
+            background: linear-gradient(45deg, var(--secondary), #0056b3);
+            border: none;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            font-size: 14px;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 15px rgba(0, 62, 126, 0.4);
+        }
+
+        .vote-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* شاشة التحميل الوهمية */
+        #loading-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 1000;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loader {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--accent);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .status-text {
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        /* التذييل */
+        .footer {
+            font-size: 11px;
+            color: #777;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>Rivalry of the Week</h1>
+            <p class="sub-text">Vote for your team & enter to win a <br><span class="highlight">$100 Official Store Gift Card</span></p>
+        </div>
+
+        <div class="matchup">
+            <div class="team">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/b/b9/Boston_Bruins.svg/1200px-Boston_Bruins.svg.png" alt="Team 1">
+                <h3>Bruins</h3>
+                <button class="vote-btn" onclick="startVote()">VOTE BOSTON</button>
+            </div>
+
+            <div class="vs">VS</div>
+
+            <div class="team">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/b/b6/Toronto_Maple_Leafs_2016.svg/1200px-Toronto_Maple_Leafs_2016.svg.png" alt="Team 2">
+                <h3>Leafs</h3>
+                <button class="vote-btn" onclick="startVote()">VOTE TORONTO</button>
+            </div>
+        </div>
+
+        <p style="font-size: 12px; opacity: 0.7;">Voting closes in: <span style="color:red; font-weight:bold;">04:32:15</span></p>
+        
+        <div class="footer">
+            This is a fan-made promotion. Not affiliated with the NHL.<br>
+            <a href="#" style="color:#777;">Privacy Policy</a>
+        </div>
+    </div>
+
+    <div id="loading-screen">
+        <div class="loader"></div>
+        <h3 id="loading-text">Registering your vote...</h3>
+        <p style="font-size: 14px; color: #aaa;">Please wait while we verify your entry.</p>
+    </div>
+
+    <script>
+        function startVote() {
+            // 1. إظهار شاشة التحميل
+            document.getElementById('loading-screen').style.display = 'flex';
+            
+            // 2. تغيير النصوص لإعطاء مصداقية (خدعة نفسية)
+            setTimeout(() => {
+                document.getElementById('loading-text').innerText = "Verifying unique user...";
+            }, 1500);
+
+            setTimeout(() => {
+                document.getElementById('loading-text').innerText = "Checking Giveaway Eligibility...";
+            }, 3000);
+
+            // 3. التوجيه لرابط العرض الخاص بك بعد 4.5 ثانية
+            setTimeout(() => {
+                // ==========================================
+                // هام جداً: ضع رابط OGADS الخاص بك هنا
+                // ==========================================
+                window.location.href = "https://www.your-ogads-link-here.com"; 
+            }, 4500);
+        }
+    </script>
+
+</body>
+</html>
